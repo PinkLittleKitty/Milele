@@ -1,10 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     const header = document.getElementById('main-header');
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const navLinksItems = document.querySelectorAll('.nav-links a');
     let lastScroll = 0;
 
     window.addEventListener('scroll', () => {
         const currentScroll = window.pageYOffset;
+
+        if (navToggle && navToggle.classList.contains('active')) {
+            navToggle.classList.remove('active');
+            navLinks.classList.remove('active');
+        }
 
         if (currentScroll > 50) {
             header.classList.add('scrolled');
@@ -18,6 +26,20 @@ document.addEventListener('DOMContentLoaded', () => {
             header.classList.remove('hidden');
         }
         lastScroll = currentScroll;
+    });
+
+    if (navToggle) {
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+    }
+
+    navLinksItems.forEach(item => {
+        item.addEventListener('click', () => {
+            navToggle.classList.remove('active');
+            navLinks.classList.remove('active');
+        });
     });
 
     const slides = document.querySelectorAll('.slide');
