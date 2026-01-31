@@ -21,11 +21,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const slides = document.querySelectorAll('.slide');
+    const heroVideo = document.getElementById('hero-video');
     const prevBtn = id('prevSlide');
     const nextBtn = id('nextSlide');
     const dotsContainer = document.querySelector('.slider-dots');
     let currentSlide = 0;
     let slideInterval;
+    const IMAGE_DURATION = 5000;
 
     slides.forEach((_, index) => {
         const dot = document.createElement('div');
@@ -41,8 +43,28 @@ document.addEventListener('DOMContentLoaded', () => {
         slides.forEach(slide => slide.classList.remove('active'));
         dots.forEach(dot => dot.classList.remove('active'));
 
-        slides[currentSlide].classList.add('active');
+        const activeSlide = slides[currentSlide];
+        activeSlide.classList.add('active');
         dots[currentSlide].classList.add('active');
+
+        if (activeSlide.classList.contains('video-slide')) {
+            stopTimer();
+            if (heroVideo) {
+                heroVideo.currentTime = 0;
+                heroVideo.play().catch(e => console.log("Autoplay blocked", e));
+            }
+        } else {
+            if (heroVideo) heroVideo.pause();
+            resetTimer();
+        }
+    }
+
+    if (heroVideo) {
+        heroVideo.addEventListener('ended', () => {
+            if (slides[currentSlide].classList.contains('video-slide')) {
+                nextSlide();
+            }
+        });
     }
 
     function nextSlide() {
@@ -58,29 +80,30 @@ document.addEventListener('DOMContentLoaded', () => {
     function goToSlide(index) {
         currentSlide = index;
         updateSlides();
-        resetTimer();
     }
 
     function startTimer() {
-        slideInterval = setInterval(nextSlide, 5000);
+        stopTimer();
+        slideInterval = setInterval(nextSlide, IMAGE_DURATION);
+    }
+
+    function stopTimer() {
+        clearInterval(slideInterval);
     }
 
     function resetTimer() {
-        clearInterval(slideInterval);
         startTimer();
     }
 
     nextBtn.addEventListener('click', () => {
         nextSlide();
-        resetTimer();
     });
 
     prevBtn.addEventListener('click', () => {
         prevSlide();
-        resetTimer();
     });
 
-    startTimer();
+    updateSlides();
 
     const contactForm = document.getElementById('contact-form');
     const formStatus = document.getElementById('form-status');
