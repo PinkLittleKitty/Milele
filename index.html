@@ -70,20 +70,20 @@
         </section>
 
         <section id="servicios" class="services">
-            <div id="matafuegos" class="service-item container">
-                <div class="service-text">
+            <div id="matafuegos" class="service-item container reveal">
+                <div class="service-text reveal-left">
                     <h3>Recarga y Control de Matafuegos</h3>
                     <p>Vestibulum non urna felis. Praesent elementum urna eget neque malesuada aliquet. Aenean tincidunt
                         arcu arcu, eget luctus ante finibus ac. Phasellus ac ligula elit. Suspendisse tellus risus,
                         iaculis id dictum in, malesuada sit amet nisl. Suspendisse nec nisi vitae ex pulvinar dapibus.
                         Ut accumsan sem nibh, eget malesuada quam egestas ut. </p>
                 </div>
-                <div class="service-image">
+                <div class="service-image reveal-right">
                     <img src="https://placehold.co/600x400?text=Matafuegos+(IMAGEN)" alt="Matafuegos">
                 </div>
             </div>
 
-            <section id="certificaciones" class="certifications">
+            <section id="certificaciones" class="certifications reveal">
                 <div class="container">
                     <div class="cert-card">
                         <h4>Certificaciones y Sellos de Confianza</h4>
@@ -100,11 +100,11 @@
                 </div>
             </section>
 
-            <div id="instalaciones" class="service-item container alt">
-                <div class="service-image">
+            <div id="instalaciones" class="service-item container alt reveal">
+                <div class="service-image reveal-left">
                     <img src="https://placehold.co/600x400?text=Instalaciones+(IMAGEN)" alt="Instalaciones Fijas">
                 </div>
-                <div class="service-text">
+                <div class="service-text reveal-right">
                     <h3>Control y Mantenimiento de Instalaciones Fijas</h3>
                     <p>Praesent condimentum neque ac felis ullamcorper iaculis. Vestibulum condimentum, nisi in
                         imperdiet ultricies, risus dui facilisis mauris, non scelerisque neque dui ut ante. Donec metus
@@ -113,15 +113,15 @@
                 </div>
             </div>
 
-            <div id="deteccion" class="service-item container">
-                <div class="service-text">
+            <div id="deteccion" class="service-item container reveal">
+                <div class="service-text reveal-left">
                     <h3>Control de Sistemas de Detección</h3>
                     <p>Vivamus viverra rhoncus lacus. Sed molestie nisl vitae molestie placerat. Nunc at ex nulla. In
                         pulvinar, augue ut luctus iaculis, elit dolor aliquet mauris, quis vulputate lorem odio vitae
                         justo. Nunc velit est, commodo at ornare vel, hendrerit ac nunc. Vestibulum ac ultrices purus.
                         Sed efficitur urna risus, non tempor sapien mollis at.</p>
                 </div>
-                <div class="service-image">
+                <div class="service-image reveal-right">
                     <img src="https://placehold.co/600x400?text=Deteccion+(IMAGEN)" alt="Sistemas de Detección">
                 </div>
             </div>
@@ -135,16 +135,21 @@
                 </div>
                 <form id="contact-form" class="contact-form">
                     <div class="form-group">
-                        <input type="text" id="name" name="name" placeholder="Nombre completo" required>
+                        <label for="name">Nombre</label>
+                        <input type="text" id="name" name="name" placeholder="Nombre Completo" required>
                     </div>
                     <div class="form-group">
-                        <input type="email" id="email" name="email" placeholder="Correo electrónico" required>
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="Correo Electronico" required>
                     </div>
                     <div class="form-group">
-                        <input type="tel" id="phone" name="phone" placeholder="Teléfono de contacto">
+                        <label for="phone">Teléfono</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Teléfono de Contacto">
                     </div>
                     <div class="form-group">
-                        <textarea id="message" name="message" rows="5" placeholder="Su consulta..." required></textarea>
+                        <label for="message">Mensaje</label>
+                        <textarea id="message" name="message" rows="5" placeholder="¿En qué podemos ayudarte?"
+                            required></textarea>
                     </div>
                     <button type="submit" class="btn btn-submit">Enviar Mensaje</button>
                     <div id="form-status" class="form-status"></div>

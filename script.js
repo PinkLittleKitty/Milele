@@ -106,6 +106,41 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const revealCallback = (entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            } else {
+                entry.target.classList.remove('active');
+            }
+        });
+    };
+
+    const revealObserver = new IntersectionObserver(revealCallback, {
+        threshold: 0.15
+    });
+
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => {
+        revealObserver.observe(el);
+    });
+
+    const serviceImages = document.querySelectorAll('.service-image img');
+    serviceImages.forEach(img => {
+        img.parentNode.addEventListener('mousemove', (e) => {
+            const { offsetWidth: width, offsetHeight: height } = img.parentNode;
+            const { offsetX: x, offsetY: y } = e;
+
+            const moveX = (x / width - 0.5) * 20;
+            const moveY = (y / height - 0.5) * 20;
+
+            img.style.transform = `scale(1.1) translate(${moveX}px, ${moveY}px)`;
+        });
+
+        img.parentNode.addEventListener('mouseleave', () => {
+            img.style.transform = `scale(1.1) translate(0, 0)`;
+        });
+    });
+
     function id(str) {
         return document.getElementById(str);
     }
